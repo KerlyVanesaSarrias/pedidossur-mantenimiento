@@ -3,7 +3,7 @@ import { mensajeDeError } from '../api/http.js';
 import { clientesApi } from '../api/servicios.js';
 import Icono from '../components/Icono.jsx';
 import Modal from '../components/Modal.jsx';
-import { Barra, Cargando, Mensaje } from '../components/comunes.jsx';
+import { Barra, Cargando, Mensaje, diaDe, exportarCsv } from '../components/comunes.jsx';
 import { useApi } from '../hooks/useApi.js';
 
 const ZONAS = ['Norte', 'Centro', 'Sur', 'Oriente', 'Municipios'];
@@ -57,6 +57,22 @@ export default function Clientes() {
       (!buscar || `${c.nombre} ${c.contacto} ${c.documento}`.toLowerCase().includes(buscar.toLowerCase())),
   );
 
+  // HU-04: exporta solo lo que se ve con la búsqueda y el filtro de zona
+  function exportar() {
+    exportarCsv(
+      `clientes-${diaDe()}`,
+      visibles.map((c) => ({
+        Negocio: c.nombre,
+        Documento: c.documento,
+        Contacto: c.contacto,
+        'Teléfono': c.telefono,
+        'Dirección': c.direccion,
+        Municipio: c.municipio,
+        Zona: c.zona,
+      })),
+    );
+  }
+
   return (
     <>
       <Barra titulo="Clientes">
@@ -97,6 +113,9 @@ export default function Clientes() {
             {ZONAS.map((z) => <option key={z}>{z}</option>)}
           </select>
           <span className="note">{visibles.length} clientes</span>
+          <button className="btn" style={{ marginLeft: 'auto' }} onClick={exportar} disabled={!visibles.length}>
+            <Icono nombre="descargar" tamano={16} /> Exportar
+          </button>
         </div>
         <Mensaje tipo={aviso.tipo}>{aviso.texto}</Mensaje>
         <Mensaje>{error}</Mensaje>
