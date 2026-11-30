@@ -10,7 +10,7 @@ export class Cliente {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @ApiProperty({ example: '900123456-7', description: 'NIT o cédula' })
+  @ApiProperty({ example: '900123456-8', description: 'NIT o cédula' })
   @Column({ unique: true })
   documento: string;
 

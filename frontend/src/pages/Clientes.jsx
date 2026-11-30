@@ -54,7 +54,7 @@ export default function Clientes() {
           <form className="card" onSubmit={guardar}>
             <h3>Registrar cliente</h3>
             <div className="rejilla">
-              <label className="field">NIT o cédula<input name="documento" value={form.documento} onChange={cambiar} required /></label>
+              <label className="field">NIT o cédula<input name="documento" value={form.documento} onChange={cambiar} placeholder="900123456-8 o 12345678" required /></label>
               <label className="field">Nombre del negocio<input name="nombre" value={form.nombre} onChange={cambiar} required /></label>
               <label className="field">Persona de contacto<input name="contacto" value={form.contacto} onChange={cambiar} required /></label>
               <label className="field">Teléfono<input name="telefono" value={form.telefono} onChange={cambiar} inputMode="numeric" placeholder="3101234567" required /></label>
