@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { mensajeDeError } from '../api/http.js';
 import { clientesApi } from '../api/servicios.js';
 import Icono from '../components/Icono.jsx';
+import Modal from '../components/Modal.jsx';
 import { Barra, Cargando, Mensaje } from '../components/comunes.jsx';
 import { useApi } from '../hooks/useApi.js';
 
@@ -15,6 +16,8 @@ export default function Clientes() {
   const [buscar, setBuscar] = useState('');
   const [zona, setZona] = useState('');
   const [aviso, setAviso] = useState({ tipo: 'ok', texto: '' });
+  // HU-03: cliente que se está editando (null = ventana cerrada)
+  const [edicion, setEdicion] = useState(null);
 
   const cambiar = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
@@ -29,6 +32,22 @@ export default function Clientes() {
       setAviso({ tipo: 'ok', texto: `Cliente ${nuevo.nombre} registrado` });
     } catch (err) {
       setAviso({ tipo: 'error', texto: mensajeDeError(err) });
+    }
+  }
+
+  const cambiarEdicion = (e) => setEdicion({ ...edicion, [e.target.name]: e.target.value, error: '' });
+
+  async function guardarEdicion(e) {
+    e.preventDefault();
+    const { id, error: _error, ...datos } = edicion;
+    try {
+      const actualizado = await clientesApi.actualizar(id, datos);
+      setDatos(clientes.map((c) => (c.id === id ? actualizado : c)).sort((a, b) => a.nombre.localeCompare(b.nombre)));
+      setEdicion(null);
+      setAviso({ tipo: 'ok', texto: `Cliente ${actualizado.nombre} actualizado` });
+    } catch (err) {
+      // El error se muestra dentro de la ventana y lo escrito no se pierde
+      setEdicion({ ...edicion, error: mensajeDeError(err) });
     }
   }
 
@@ -87,7 +106,7 @@ export default function Clientes() {
             <div className="tabla-scroll">
               <table>
                 <thead>
-                  <tr><th>Negocio</th><th>Documento</th><th>Contacto</th><th>Teléfono</th><th>Dirección</th><th>Municipio</th><th>Zona</th></tr>
+                  <tr><th>Negocio</th><th>Documento</th><th>Contacto</th><th>Teléfono</th><th>Dirección</th><th>Municipio</th><th>Zona</th><th></th></tr>
                 </thead>
                 <tbody>
                   {visibles.map((c) => (
@@ -99,6 +118,11 @@ export default function Clientes() {
                       <td>{c.direccion}</td>
                       <td>{c.municipio}</td>
                       <td><span className="chip info">{c.zona}</span></td>
+                      <td>
+                        <button className="btn chico" onClick={() => setEdicion({ ...c, error: '' })} aria-label={`Editar ${c.nombre}`}>
+                          Editar
+                        </button>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -108,6 +132,29 @@ export default function Clientes() {
           </div>
         )}
       </div>
+
+      {edicion && (
+        <Modal titulo={`Editar · ${edicion.nombre}`} onCerrar={() => setEdicion(null)} ancho={560}>
+          <form className="col" onSubmit={guardarEdicion}>
+            <div className="rejilla">
+              <label className="field">NIT o cédula<input name="documento" value={edicion.documento} onChange={cambiarEdicion} required /></label>
+              <label className="field">Nombre del negocio<input name="nombre" value={edicion.nombre} onChange={cambiarEdicion} required /></label>
+              <label className="field">Persona de contacto<input name="contacto" value={edicion.contacto} onChange={cambiarEdicion} required /></label>
+              <label className="field">Teléfono<input name="telefono" value={edicion.telefono} onChange={cambiarEdicion} inputMode="numeric" required /></label>
+              <label className="field">Dirección<input name="direccion" value={edicion.direccion} onChange={cambiarEdicion} required /></label>
+              <label className="field">Municipio<input name="municipio" value={edicion.municipio} onChange={cambiarEdicion} required /></label>
+              <label className="field">
+                Zona de reparto
+                <select name="zona" value={edicion.zona} onChange={cambiarEdicion}>
+                  {ZONAS.map((z) => <option key={z}>{z}</option>)}
+                </select>
+              </label>
+            </div>
+            <Mensaje>{edicion.error}</Mensaje>
+            <button className="btn pri big">Guardar cambios</button>
+          </form>
+        </Modal>
+      )}
     </>
   );
 }
