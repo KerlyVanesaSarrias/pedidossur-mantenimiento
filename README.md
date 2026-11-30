@@ -7,6 +7,8 @@ Proyecto académico de Kerly Vanessa Sarrias Rojas, Corporación Universitaria I
 - **Electiva I: Diseño de Aplicaciones Web.** El diseño sale del briefing y los wireframes de la Actividad 2 (menú lateral, azul para acciones, naranja para alertas, verde para lo terminado, tipografía Roboto).
 - **Desarrollo de Aplicaciones Web.** El documento de la Actividad 4 (Normas APA 7) está en [`docs/`](docs/).
 
+> **Taller de Mantenimiento de Software (Actividad 4).** Este repositorio toma PedidosSur como proyecto funcional para practicar Git y GitHub. Las cinco historias de usuario que se implementan están en [`docs/HISTORIAS_DE_USUARIO.md`](docs/HISTORIAS_DE_USUARIO.md) y cada una tiene su *issue*, su rama y su *pull request*.
+
 **En línea:** https://pedidossur.netlify.app · API y Swagger: https://pedidossur-api.onrender.com/api/docs
 
 ## Tecnologías
