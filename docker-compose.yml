@@ -1,0 +1,28 @@
+# Levanta PostgreSQL y la API con un solo comando: docker compose up --build
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: pedidossur
+      POSTGRES_PASSWORD: pedidossur
+      POSTGRES_DB: pedidossur
+    ports:
+      - "5432:5432"
+    volumes:
+      - datos:/var/lib/postgresql/data
+
+  api:
+    build: ./backend
+    depends_on:
+      - db
+    environment:
+      PORT: 3100
+      DB_TYPE: postgres
+      DATABASE_URL: postgres://pedidossur:pedidossur@db:5432/pedidossur
+      JWT_SECRET: cambia-esta-clave
+      CORS_ORIGIN: http://localhost:5173
+    ports:
+      - "3100:3100"
+
+volumes:
+  datos:

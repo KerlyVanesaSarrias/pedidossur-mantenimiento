@@ -1,0 +1,23 @@
+# Despliegue de la API en Render (plan gratuito) como "Blueprint":
+# en Render: New + → Blueprint → elegir este repositorio.
+# Usa SQLite dentro del servidor: cada vez que Render reinicia el servicio la base
+# se crea de nuevo con los datos de prueba, lo que sirve para una demostración.
+# Para datos permanentes se cambia DB_TYPE a postgres y se agrega DATABASE_URL.
+services:
+  - type: web
+    name: pedidossur-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci && npm run build
+    startCommand: node dist/main.js
+    healthCheckPath: /api/docs
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DB_TYPE
+        value: sqlite
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: https://pedidossur.netlify.app,http://localhost:5173

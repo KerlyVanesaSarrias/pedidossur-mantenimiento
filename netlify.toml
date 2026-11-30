@@ -1,0 +1,17 @@
+# Despliegue del front-end en Netlify (plan gratuito):
+# Add new site → Import an existing project → GitHub → este repositorio.
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Dirección pública de la API desplegada en Render
+  VITE_API_URL = "https://pedidossur-api.onrender.com/api"
+
+# React Router maneja las rutas en el navegador: cualquier dirección devuelve index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
