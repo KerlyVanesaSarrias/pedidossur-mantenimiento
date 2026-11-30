@@ -21,6 +21,7 @@ export const inventarioApi = {
 export const clientesApi = {
   listar: () => http.get('/clientes').then((r) => r.data),
   crear: (datos) => http.post('/clientes', datos).then((r) => r.data),
+  actualizar: (id, datos) => http.patch(`/clientes/${id}`, datos).then((r) => r.data),
 };
 
 export const pedidosApi = {
