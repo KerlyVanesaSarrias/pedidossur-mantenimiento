@@ -102,6 +102,15 @@ Abrir `http://localhost:5173`.
 docker compose up --build
 ```
 
+## Pruebas automáticas
+
+Las reglas de negocio más delicadas (dígito de verificación del NIT, cédulas y cambios de estado de los pedidos) tienen pruebas con el ejecutor nativo de Node.js, sin librerías adicionales:
+
+```bash
+cd backend
+npm test        # compila con nest build y ejecuta node --test test/*.test.js
+```
+
 ## Endpoints principales
 
 | Método | Ruta | Descripción |

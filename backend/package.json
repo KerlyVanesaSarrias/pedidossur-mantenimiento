@@ -6,7 +6,8 @@
   "scripts": {
     "build": "nest build",
     "start": "node dist/main.js",
-    "start:dev": "nest start --watch"
+    "start:dev": "nest start --watch",
+    "test": "nest build && node --test test/*.test.js"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.0",
