@@ -35,15 +35,15 @@ const PRODUCTOS: [string, string, string, number, number, number][] = [
 const CLIENTES: [string, string, string, string, string, string, string][] = [
   ['12134567', 'Tienda La Esquina', 'Marta Perdomo', '3104567890', 'Cra 5 # 12-30', 'Neiva', 'Norte'],
   ['36178901', 'Tienda San José', 'José Cerquera', '3112233445', 'Cl 21 # 8-14', 'Neiva', 'Norte'],
-  ['900311222-5', 'Autoservicio La 21', 'Diana Losada', '3187776655', 'Cl 21 # 10-02', 'Neiva', 'Norte'],
-  ['900456789-1', 'Minimercado El Ahorro', 'Rubén Tovar', '3145556677', 'Cra 7 # 6-45', 'Neiva', 'Centro'],
+  ['900311222-8', 'Autoservicio La 21', 'Diana Losada', '3187776655', 'Cl 21 # 10-02', 'Neiva', 'Norte'],
+  ['900456789-4', 'Minimercado El Ahorro', 'Rubén Tovar', '3145556677', 'Cra 7 # 6-45', 'Neiva', 'Centro'],
   ['36178900', 'Restaurante Doña Rosa', 'Rosa Rojas', '3209981122', 'Av. La Toma # 21-05', 'Neiva', 'Centro'],
   ['12987654', 'Cafetería El Parque', 'Hernando Silva', '3161234567', 'Cl 8 # 5-20', 'Neiva', 'Centro'],
   ['55123987', 'Tienda Mi Barrio', 'Gloria Charry', '3123456789', 'Cra 2 Sur # 15-30', 'Neiva', 'Sur'],
-  ['901000777-3', 'Supermercado Los Andes', 'Fabio Andrade', '3176543210', 'Cl 26 Sur # 9-12', 'Neiva', 'Sur'],
+  ['901000777-2', 'Supermercado Los Andes', 'Fabio Andrade', '3176543210', 'Cl 26 Sur # 9-12', 'Neiva', 'Sur'],
   ['7712345', 'Granero El Huila', 'Ernesto Ramírez', '3015558899', 'Cra 7 # 25-40', 'Neiva', 'Oriente'],
-  ['900888111-0', 'Panadería El Trigal', 'Liliana Muñoz', '3159990011', 'Cl 16 # 40-10', 'Neiva', 'Oriente'],
-  ['901222333-4', 'Granero Rivera', 'Camilo Ospina', '3186654433', 'Calle 3 # 2-40', 'Rivera', 'Municipios'],
+  ['900888111-5', 'Panadería El Trigal', 'Liliana Muñoz', '3159990011', 'Cl 16 # 40-10', 'Neiva', 'Oriente'],
+  ['901222333-9', 'Granero Rivera', 'Camilo Ospina', '3186654433', 'Calle 3 # 2-40', 'Rivera', 'Municipios'],
   ['900456123-1', 'Minimercado El Vecino', 'Jorge Cabrera', '3157778899', 'Calle 8 # 4-15', 'Campoalegre', 'Municipios'],
 ];
 

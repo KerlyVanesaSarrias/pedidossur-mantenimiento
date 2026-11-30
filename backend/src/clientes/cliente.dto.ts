@@ -1,11 +1,11 @@
 import { ApiProperty, PartialType } from '@nestjs/swagger';
-import { IsIn, IsNotEmpty, IsString, Matches } from 'class-validator';
+import { IsIn, IsNotEmpty, IsString, Matches, ValidateBy } from 'class-validator';
+import { esDocumentoValido, MENSAJE_DOCUMENTO } from '../common/documento';
 import { ZONAS } from './cliente.entity';
 
 export class CrearClienteDto {
-  @ApiProperty({ example: '900123456-7' })
-  @IsString()
-  @IsNotEmpty()
+  @ApiProperty({ example: '900123456-8', description: 'Cédula (5 a 10 dígitos) o NIT con dígito de verificación' })
+  @ValidateBy({ name: 'esDocumento', validator: { validate: esDocumentoValido } }, { message: MENSAJE_DOCUMENTO })
   documento: string;
 
   @ApiProperty({ example: 'Minimercado El Vecino' })
