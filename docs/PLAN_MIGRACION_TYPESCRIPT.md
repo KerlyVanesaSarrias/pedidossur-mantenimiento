@@ -1,6 +1,6 @@
 # Plan de migración del front-end de JavaScript a TypeScript
 
-Actividad de la Unidad 3 de Mantenimiento de Software (Ibero). La técnica es la **migración** (SWEBOK v3, cap. 5, sección 4.3): el front-end de PedidosSur pasa de JavaScript (`.js` / `.jsx`) a TypeScript (`.ts` / `.tsx`) sin cambiar lo que ve el usuario.
+Actividad de la Unidad 3 de Mantenimiento de Software (Ibero). La técnica es la **migración** (SWEBOK v3, cap. 5, sección 4.4): el front-end de PedidosSur pasa de JavaScript (`.js` / `.jsx`) a TypeScript (`.ts` / `.tsx`) sin cambiar lo que ve el usuario.
 
 ## Por qué migrar
 
