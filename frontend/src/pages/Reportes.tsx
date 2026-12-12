@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { reportesApi } from '../api/servicios.ts';
 import { Dona, Linea, Ranking } from '../components/Graficos.tsx';
@@ -5,7 +6,9 @@ import Icono from '../components/Icono.tsx';
 import { Barra, Cargando, Kpi, Mensaje, diaDe, exportarCsv, pesos, pesosCorto, sumarDias } from '../components/comunes.tsx';
 import { useApi } from '../hooks/useApi.ts';
 
-const PESTANAS = [
+type Pestana = 'ventas' | 'productos' | 'clientes' | 'vendedores';
+
+const PESTANAS: { id: Pestana; texto: string }[] = [
   { id: 'ventas', texto: 'Ventas' },
   { id: 'productos', texto: 'Productos' },
   { id: 'clientes', texto: 'Clientes' },
@@ -17,19 +20,21 @@ export default function Reportes() {
   const [params, setParams] = useSearchParams();
   const hasta = params.get('hasta') ?? diaDe();
   const desde = params.get('desde') ?? sumarDias(hasta, -13);
-  const pestana = params.get('ver') ?? 'ventas';
+  // Con ?ver=xyz en la URL, antes el botón Exportar fallaba (no había filas para esa pestaña); ahora se vuelve a Ventas
+  const pestana: Pestana = PESTANAS.find((t) => t.id === params.get('ver'))?.id ?? 'ventas';
   const { datos, cargando, error } = useApi(() => reportesApi.periodo(desde, hasta), [desde, hasta]);
 
-  const cambiar = (cambios) => setParams({ desde, hasta, ver: pestana, ...cambios });
+  const cambiar = (cambios: { desde?: string; hasta?: string; ver?: Pestana }) => setParams({ desde, hasta, ver: pestana, ...cambios });
 
   function exportar() {
-    const filas = {
+    if (!datos) return;
+    const filas: Record<Pestana, Record<string, string | number>[]> = {
       ventas: datos.porDia.map((d) => ({ Dia: d.dia, Pedidos: d.pedidos, Ventas: d.ventas })),
       productos: datos.productos.map((p) => ({ Codigo: p.codigo, Producto: p.nombre, Unidades: p.unidades, Ventas: p.ventas })),
       clientes: datos.clientes.map((c) => ({ Cliente: c.nombre, Zona: c.zona, Pedidos: c.pedidos, Ventas: c.ventas })),
       vendedores: datos.vendedores.map((v) => ({ Vendedor: v.nombre, Pedidos: v.pedidos, Ventas: v.ventas })),
-    }[pestana];
-    exportarCsv(`reporte-${pestana}-${desde}-a-${hasta}`, filas);
+    };
+    exportarCsv(`reporte-${pestana}-${desde}-a-${hasta}`, filas[pestana]);
   }
 
   return (
@@ -133,7 +138,7 @@ export default function Reportes() {
   );
 }
 
-function TablaReporte({ columnas, filas }) {
+function TablaReporte({ columnas, filas }: { columnas: string[]; filas: ReactNode[][] }) {
   return (
     <section className="card flush f2">
       <div className="tabla-scroll">

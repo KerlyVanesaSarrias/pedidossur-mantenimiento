@@ -5,7 +5,7 @@ import { Cargando, Mensaje, pesos } from '../../components/comunes.tsx';
 import { useApi } from '../../hooks/useApi.ts';
 
 export default function PedidoEnviado() {
-  const { id } = useParams();
+  const id = Number(useParams().id);
   const { datos: pedido, cargando, error } = useApi(() => pedidosApi.obtener(id), [id]);
 
   return (

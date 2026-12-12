@@ -5,20 +5,22 @@ import Icono from '../../components/Icono.tsx';
 import { Cargando, Mensaje, diaDe, iniciales, pesosCorto } from '../../components/comunes.tsx';
 import { useAuth } from '../../context/AuthContext.tsx';
 import { useApi } from '../../hooks/useApi.ts';
+import type { Usuario } from '../../types/modelos.ts';
 
 const DIA = 24 * 60 * 60 * 1000;
 
 /** Estado de la visita: "Listo" si ya pidió hoy, "Pendiente" si lleva una semana sin pedir, si no "Visitar". */
-function estadoVisita(ultimo) {
+function estadoVisita(ultimo?: string) {
   if (!ultimo) return { texto: 'Pendiente', clase: 'warn', detalle: 'Sin pedidos este mes' };
   if (diaDe(ultimo) === diaDe()) return { texto: 'Listo', clase: 'ok', detalle: 'Pedido hoy' };
-  const dias = Math.max(1, Math.round((Date.now() - new Date(ultimo)) / DIA));
+  const dias = Math.max(1, Math.round((Date.now() - new Date(ultimo).getTime()) / DIA));
   const detalle = dias === 1 ? 'Último pedido ayer' : `Último pedido hace ${dias} días`;
   return dias >= 7 ? { texto: 'Pendiente', clase: 'warn', detalle } : { texto: 'Visitar', clase: '', detalle };
 }
 
 export default function RutaDelDia() {
-  const { usuario } = useAuth();
+  // RutaPrivada garantiza la sesión en /movil
+  const usuario = useAuth().usuario as Usuario;
   const { datos: clientes, cargando, error } = useApi(clientesApi.listar);
   const { datos: pedidos } = useApi(() => pedidosApi.listar(), []);
   const [buscar, setBuscar] = useState('');
@@ -32,7 +34,7 @@ export default function RutaDelDia() {
 
   const hoy = diaDe();
   const deHoy = (pedidos ?? []).filter((p) => p.vendedor === usuario.nombre && diaDe(p.fecha) === hoy && p.estado !== 'CANCELADO');
-  const ultimoPedido = (clienteId) => pedidos?.find((p) => p.cliente.id === clienteId && p.estado !== 'CANCELADO')?.fecha;
+  const ultimoPedido = (clienteId: number) => pedidos?.find((p) => p.cliente.id === clienteId && p.estado !== 'CANCELADO')?.fecha;
 
   return (
     <>

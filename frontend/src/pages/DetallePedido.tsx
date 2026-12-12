@@ -6,36 +6,38 @@ import Icono from '../components/Icono.tsx';
 import { Barra, Cargando, EstadoChip, Mensaje, fecha, hora, pesos } from '../components/comunes.tsx';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useApi } from '../hooks/useApi.ts';
+import type { EstadoPedido } from '../types/modelos.ts';
 
 // Mismo flujo que valida el backend
-const SIGUIENTE = {
+const SIGUIENTE: Record<EstadoPedido, EstadoPedido[]> = {
   PENDIENTE: ['ALISTADO', 'CANCELADO'],
   ALISTADO: ['DESPACHADO', 'CANCELADO'],
   DESPACHADO: ['ENTREGADO'],
   ENTREGADO: [],
   CANCELADO: [],
 };
-const ACCION = { ALISTADO: 'Marcar alistado', DESPACHADO: 'Marcar en ruta', ENTREGADO: 'Marcar entregado', CANCELADO: 'Cancelar pedido' };
+const ACCION: Partial<Record<EstadoPedido, string>> = { ALISTADO: 'Marcar alistado', DESPACHADO: 'Marcar en ruta', ENTREGADO: 'Marcar entregado', CANCELADO: 'Cancelar pedido' };
 
 // Los pasos de la línea de tiempo, como el seguimiento de un envío
-const PASOS = [
+const PASOS: { estado: EstadoPedido; texto: string }[] = [
   { estado: 'PENDIENTE', texto: 'Recibido' },
   { estado: 'ALISTADO', texto: 'En alistamiento' },
   { estado: 'DESPACHADO', texto: 'En ruta' },
   { estado: 'ENTREGADO', texto: 'Entregado' },
 ];
 
-const fechaDia = (dia) => new Date(`${dia}T12:00:00`).toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
+const fechaDia = (dia: string) => new Date(`${dia}T12:00:00`).toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
 
 export default function DetallePedido() {
-  const { id } = useParams(); // parámetro dinámico de la ruta /pedidos/:id
+  // parámetro dinámico de la ruta /pedidos/:id; useParams lo da como texto, la API lo quiere como número
+  const id = Number(useParams().id);
   const navegar = useNavigate();
   const { tieneRol } = useAuth();
   const { datos: pedido, cargando, error, setDatos } = useApi(() => pedidosApi.obtener(id), [id]);
   const [aviso, setAviso] = useState('');
   const [enviando, setEnviando] = useState(false);
 
-  async function cambiar(estado) {
+  async function cambiar(estado: EstadoPedido) {
     if (estado === 'CANCELADO' && !confirm('¿Cancelar el pedido? Las unidades vuelven al inventario.')) return;
     setEnviando(true);
     try {
@@ -49,16 +51,16 @@ export default function DetallePedido() {
   }
 
   if (cargando) return <div className="content"><Cargando /></div>;
-  if (error) return <div className="content"><Mensaje>{error}</Mensaje></div>;
+  if (error || !pedido) return <div className="content"><Mensaje>{error}</Mensaje></div>;
 
   const cancelado = pedido.estado === 'CANCELADO';
   const indiceActual = PASOS.findIndex((p) => p.estado === pedido.estado);
-  const momento = (estado) => pedido.eventos.find((e) => e.estado === estado)?.fecha;
+  const momento = (estado: EstadoPedido) => pedido.eventos.find((e) => e.estado === estado)?.fecha;
   const puedeCambiar = tieneRol('BODEGA', 'GERENTE');
   const siguientes = puedeCambiar ? SIGUIENTE[pedido.estado] : [];
   const sinRuta = !pedido.ruta && ['PENDIENTE', 'ALISTADO'].includes(pedido.estado);
   // Solo un botón azul por pantalla: el siguiente paso natural del pedido
-  const principal = sinRuta && puedeCambiar ? 'ASIGNAR' : siguientes.find((e) => e !== 'CANCELADO');
+  const principal: EstadoPedido | 'ASIGNAR' | undefined = sinRuta && puedeCambiar ? 'ASIGNAR' : siguientes.find((e) => e !== 'CANCELADO');
 
   return (
     <>
@@ -87,7 +89,7 @@ export default function DetallePedido() {
 
       <div className="content">
         <Mensaje>{aviso}</Mensaje>
-        {cancelado && <Mensaje>Este pedido se canceló el {fecha(momento('CANCELADO'))}. Las unidades volvieron al inventario.</Mensaje>}
+        {cancelado && <Mensaje>Este pedido se canceló el {fecha(momento('CANCELADO') ?? pedido.actualizado)}. Las unidades volvieron al inventario.</Mensaje>}
 
         {/* Línea de tiempo: completados en azul relleno, el paso actual con borde resaltado */}
         <div className="card">

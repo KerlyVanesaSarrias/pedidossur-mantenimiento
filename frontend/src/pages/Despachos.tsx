@@ -4,6 +4,7 @@ import { mensajeDeError } from '../api/http.ts';
 import { despachosApi } from '../api/servicios.ts';
 import { Barra, Cargando, EstadoChip, Mensaje, pesos } from '../components/comunes.tsx';
 import { useApi } from '../hooks/useApi.ts';
+import type { Aviso, Ruta } from '../types/modelos.ts';
 
 const hoyTexto = () => {
   const t = new Date().toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -14,12 +15,12 @@ export default function Despachos() {
   // Si se llega desde el detalle de un pedido, ese pedido aparece ya seleccionado
   const { state } = useLocation();
   const { datos, cargando, error, recargar } = useApi(despachosApi.tablero);
-  const [seleccion, setSeleccion] = useState(() => new Set(state?.seleccion ?? []));
+  const [seleccion, setSeleccion] = useState(() => new Set<number>(state?.seleccion ?? []));
   const [rutaId, setRutaId] = useState('');
-  const [aviso, setAviso] = useState({ tipo: 'ok', texto: '' });
+  const [aviso, setAviso] = useState<Aviso>({ tipo: 'ok', texto: '' });
   const [enviando, setEnviando] = useState(false);
 
-  function alternar(id) {
+  function alternar(id: number) {
     const nueva = new Set(seleccion);
     nueva.has(id) ? nueva.delete(id) : nueva.add(id);
     setSeleccion(nueva);
@@ -27,8 +28,9 @@ export default function Despachos() {
 
   // Sugiere la ruta que cubre la zona del primer pedido seleccionado
   const primero = datos?.sinAsignar.find((p) => seleccion.has(p.id));
-  const sugerida = primero && datos.rutas.find((r) => r.zonas.includes(primero.cliente.zona));
-  const rutaElegida = rutaId || sugerida?.id || '';
+  const sugerida = primero && datos?.rutas.find((r) => r.zonas.includes(primero.cliente.zona));
+  // El <select> entrega el id como texto; la API lo recibe como número
+  const rutaElegida = Number(rutaId || sugerida?.id || 0);
 
   async function asignar() {
     setEnviando(true);
@@ -45,7 +47,7 @@ export default function Despachos() {
     }
   }
 
-  async function salida(ruta) {
+  async function salida(ruta: Ruta) {
     if (!confirm(`¿Confirmas la salida de ${ruta.nombre}? Los pedidos alistados quedarán "en ruta".`)) return;
     try {
       const r = await despachosApi.salida(ruta.id);
@@ -87,7 +89,7 @@ export default function Despachos() {
               </div>
               {datos.sinAsignar.length > 0 && (
                 <div className="col" style={{ gap: 8, marginTop: 12 }}>
-                  <select className="input" value={rutaElegida} onChange={(e) => setRutaId(e.target.value)} aria-label="Ruta">
+                  <select className="input" value={rutaElegida || ''} onChange={(e) => setRutaId(e.target.value)} aria-label="Ruta">
                     <option value="">Elige la ruta…</option>
                     {datos.rutas.map((r) => (
                       <option key={r.id} value={r.id}>{r.nombre} ({r.zonas})</option>

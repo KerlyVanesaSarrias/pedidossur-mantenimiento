@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { mensajeDeError } from '../api/http.ts';
 import { inventarioApi, productosApi } from '../api/servicios.ts';
 import Icono from '../components/Icono.tsx';
@@ -6,17 +6,43 @@ import Modal from '../components/Modal.tsx';
 import { Barra, Cargando, Kpi, Mensaje, cuando, fecha, pesos, pesosCorto } from '../components/comunes.tsx';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useApi } from '../hooks/useApi.ts';
+import type { CambioCampo, EstadoStock, Existencia, Movimiento, TipoMovimiento } from '../types/modelos.ts';
 
-const ESTADO_STOCK = {
+// Estado de cada ventana. Los números se guardan como texto porque así los entrega el <input>.
+interface FormMovimiento {
+  tipo: TipoMovimiento;
+  productoId: string;
+  cantidad: string;
+  motivo: string;
+  error?: string;
+}
+
+interface FormProducto {
+  codigo: string;
+  nombre: string;
+  categoria: string;
+  precio: string;
+  stock: string;
+  stockMinimo: string;
+  error?: string;
+}
+
+interface Kardex {
+  producto: Existencia;
+  movimientos: Movimiento[] | null;
+  error?: string;
+}
+
+const ESTADO_STOCK: Record<EstadoStock, { texto: string; clase: string }> = {
   NORMAL: { texto: 'Normal', clase: 'ok' },
   BAJO: { texto: 'Stock bajo', clase: 'warn' },
   AGOTADO: { texto: 'Agotado', clase: 'warn' },
 };
-const MOTIVOS = {
+const MOTIVOS: Record<TipoMovimiento, string[]> = {
   ENTRADA: ['Compra a proveedor', 'Devolución de cliente', 'Ajuste de inventario'],
   SALIDA: ['Producto averiado', 'Producto vencido', 'Ajuste de inventario'],
 };
-const PRODUCTO_VACIO = { codigo: '', nombre: '', categoria: '', precio: '', stock: '0', stockMinimo: '10' };
+const PRODUCTO_VACIO: FormProducto = { codigo: '', nombre: '', categoria: '', precio: '', stock: '0', stockMinimo: '10' };
 
 export default function Inventario() {
   const { tieneRol } = useAuth();
@@ -28,9 +54,9 @@ export default function Inventario() {
   const [estado, setEstado] = useState('');
   const [aviso, setAviso] = useState('');
   // Qué ventana está abierta: movimiento, producto nuevo o kardex
-  const [movimiento, setMovimiento] = useState(null);
-  const [nuevo, setNuevo] = useState(null);
-  const [kardex, setKardex] = useState(null);
+  const [movimiento, setMovimiento] = useState<FormMovimiento | null>(null);
+  const [nuevo, setNuevo] = useState<FormProducto | null>(null);
+  const [kardex, setKardex] = useState<Kardex | null>(null);
 
   const productos = datos?.productos ?? [];
   const categorias = [...new Set(productos.map((p) => p.categoria))].sort();
@@ -41,10 +67,17 @@ export default function Inventario() {
       (!buscar || `${p.nombre} ${p.codigo}`.toLowerCase().includes(buscar.toLowerCase())),
   );
 
-  async function guardarMovimiento(e) {
+  async function guardarMovimiento(e: FormEvent) {
     e.preventDefault();
+    if (!movimiento) return;
     try {
-      const m = await inventarioApi.registrar({ ...movimiento, productoId: Number(movimiento.productoId), cantidad: Number(movimiento.cantidad) });
+      // Antes se enviaba ...movimiento completo, incluido el texto del error anterior; ahora solo lo que pide la API
+      const m = await inventarioApi.registrar({
+        tipo: movimiento.tipo,
+        productoId: Number(movimiento.productoId),
+        cantidad: Number(movimiento.cantidad),
+        motivo: movimiento.motivo,
+      });
       setAviso(`${m.tipo === 'ENTRADA' ? 'Entrada' : 'Salida'} registrada: ${m.cantidad} und de ${m.producto.nombre}`);
       setMovimiento(null);
       recargar();
@@ -53,10 +86,18 @@ export default function Inventario() {
     }
   }
 
-  async function guardarProducto(e) {
+  async function guardarProducto(e: FormEvent) {
     e.preventDefault();
+    if (!nuevo) return;
     try {
-      const p = await productosApi.crear({ ...nuevo, error: undefined, precio: Number(nuevo.precio), stock: Number(nuevo.stock), stockMinimo: Number(nuevo.stockMinimo) });
+      const p = await productosApi.crear({
+        codigo: nuevo.codigo,
+        nombre: nuevo.nombre,
+        categoria: nuevo.categoria,
+        precio: Number(nuevo.precio),
+        stock: Number(nuevo.stock),
+        stockMinimo: Number(nuevo.stockMinimo),
+      });
       setAviso(`Producto ${p.nombre} creado`);
       setNuevo(null);
       recargar();
@@ -65,7 +106,7 @@ export default function Inventario() {
     }
   }
 
-  async function verKardex(producto) {
+  async function verKardex(producto: Existencia) {
     setKardex({ producto, movimientos: null });
     try {
       setKardex({ producto, movimientos: await inventarioApi.movimientos(producto.id) });
@@ -74,8 +115,8 @@ export default function Inventario() {
     }
   }
 
-  const abrirMovimiento = (tipo) => setMovimiento({ tipo, productoId: '', cantidad: '', motivo: MOTIVOS[tipo][0] });
-  const cambiarNuevo = (e) => setNuevo({ ...nuevo, [e.target.name]: e.target.value });
+  const abrirMovimiento = (tipo: TipoMovimiento) => setMovimiento({ tipo, productoId: '', cantidad: '', motivo: MOTIVOS[tipo][0] });
+  const cambiarNuevo = (e: CambioCampo) => setNuevo((actual) => actual && { ...actual, [e.target.name]: e.target.value });
 
   return (
     <>

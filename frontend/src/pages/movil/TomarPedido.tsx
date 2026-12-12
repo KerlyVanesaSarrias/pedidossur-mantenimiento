@@ -43,7 +43,7 @@ export default function TomarPedido() {
   const visibles = activos
     .filter((p) => (!categoria || p.categoria === categoria) && (!buscar || p.nombre.toLowerCase().includes(buscar.toLowerCase())))
     // Los agotados van al final
-    .sort((a, b) => (a.stock === 0) - (b.stock === 0));
+    .sort((a, b) => Number(a.stock === 0) - Number(b.stock === 0));
 
   async function enviar() {
     setEnviando(true);

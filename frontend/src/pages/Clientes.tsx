@@ -1,13 +1,14 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { mensajeDeError } from '../api/http.ts';
 import { clientesApi } from '../api/servicios.ts';
 import Icono from '../components/Icono.tsx';
 import Modal from '../components/Modal.tsx';
 import { Barra, Cargando, Mensaje, diaDe, exportarCsv } from '../components/comunes.tsx';
 import { useApi } from '../hooks/useApi.ts';
+import type { Aviso, CambioCampo, Cliente, DatosCliente } from '../types/modelos.ts';
 
 const ZONAS = ['Norte', 'Centro', 'Sur', 'Oriente', 'Municipios'];
-const VACIO = { documento: '', nombre: '', contacto: '', telefono: '', direccion: '', municipio: 'Neiva', zona: 'Norte' };
+const VACIO: DatosCliente = { documento: '', nombre: '', contacto: '', telefono: '', direccion: '', municipio: 'Neiva', zona: 'Norte' };
 
 export default function Clientes() {
   const { datos: clientes, cargando, error, setDatos } = useApi(clientesApi.listar);
@@ -15,18 +16,19 @@ export default function Clientes() {
   const [abierto, setAbierto] = useState(false);
   const [buscar, setBuscar] = useState('');
   const [zona, setZona] = useState('');
-  const [aviso, setAviso] = useState({ tipo: 'ok', texto: '' });
+  const [aviso, setAviso] = useState<Aviso>({ tipo: 'ok', texto: '' });
   // HU-03: cliente que se está editando (null = ventana cerrada)
-  const [edicion, setEdicion] = useState(null);
+  const [edicion, setEdicion] = useState<(Cliente & { error: string }) | null>(null);
 
-  const cambiar = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const cambiar = (e: CambioCampo) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  async function guardar(e) {
+  async function guardar(e: FormEvent) {
     e.preventDefault();
     try {
       const nuevo = await clientesApi.crear(form);
-      // En vez de pedir la lista otra vez, agrego el cliente nuevo al estado local
-      setDatos([...clientes, nuevo].sort((a, b) => a.nombre.localeCompare(b.nombre)));
+      // En vez de pedir la lista otra vez, agrego el cliente nuevo al estado local.
+      // Si la lista no había cargado (clientes = null), antes esto fallaba con "clientes is not iterable".
+      setDatos([...(clientes ?? []), nuevo].sort((a, b) => a.nombre.localeCompare(b.nombre)));
       setForm(VACIO);
       setAbierto(false);
       setAviso({ tipo: 'ok', texto: `Cliente ${nuevo.nombre} registrado` });
@@ -35,19 +37,20 @@ export default function Clientes() {
     }
   }
 
-  const cambiarEdicion = (e) => setEdicion({ ...edicion, [e.target.name]: e.target.value, error: '' });
+  const cambiarEdicion = (e: CambioCampo) => setEdicion((actual) => actual && { ...actual, [e.target.name]: e.target.value, error: '' });
 
-  async function guardarEdicion(e) {
+  async function guardarEdicion(e: FormEvent) {
     e.preventDefault();
+    if (!edicion) return;
     const { id, error: _error, ...datos } = edicion;
     try {
       const actualizado = await clientesApi.actualizar(id, datos);
-      setDatos(clientes.map((c) => (c.id === id ? actualizado : c)).sort((a, b) => a.nombre.localeCompare(b.nombre)));
+      setDatos((clientes ?? []).map((c) => (c.id === id ? actualizado : c)).sort((a, b) => a.nombre.localeCompare(b.nombre)));
       setEdicion(null);
       setAviso({ tipo: 'ok', texto: `Cliente ${actualizado.nombre} actualizado` });
     } catch (err) {
       // El error se muestra dentro de la ventana y lo escrito no se pierde
-      setEdicion({ ...edicion, error: mensajeDeError(err) });
+      setEdicion((actual) => actual && { ...actual, error: mensajeDeError(err) });
     }
   }
 

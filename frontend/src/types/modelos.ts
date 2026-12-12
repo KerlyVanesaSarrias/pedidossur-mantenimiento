@@ -185,3 +185,12 @@ export interface ReportePeriodo {
   clientes: (FilaVentas & { nombre: string; zona: string })[];
   vendedores: (FilaVentas & { nombre: string })[];
 }
+
+/** Evento de cambio de los campos de formulario (input, select o textarea). */
+export type CambioCampo = import('react').ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>;
+
+/** Aviso que se muestra con el componente Mensaje. */
+export interface Aviso {
+  tipo: 'ok' | 'error' | 'info';
+  texto: string;
+}

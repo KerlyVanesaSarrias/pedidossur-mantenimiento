@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import Icono, { Logo } from '../components/Icono.tsx';
+import Icono, { Logo, type NombreIcono } from '../components/Icono.tsx';
 import { AUTORA, INSTITUCION, REPOSITORIO, VIDEO_URL, videoEmbebido } from '../config.ts';
 import { useAuth } from '../context/AuthContext.tsx';
 
@@ -9,7 +9,7 @@ const PROBLEMAS = [
   { cifra: '0 reportes', titulo: 'Gerencia a ciegas', texto: 'El gerente no sabe cuánto se vendió, qué zona compra más ni qué pedidos siguen pendientes sin llamar a alguien.' },
 ];
 
-const MODULOS = [
+const MODULOS: { icono: NombreIcono; titulo: string; texto: string }[] = [
   { icono: 'pedidos', titulo: 'Pedidos', texto: 'Lista filtrable por estado, fecha, vendedor y zona; formulario de nuevo pedido y detalle con línea de tiempo.' },
   { icono: 'inventario', titulo: 'Inventario', texto: 'Disponible, reservado y mínimo de cada producto, alertas de stock bajo y registro de entradas y salidas.' },
   { icono: 'despachos', titulo: 'Despachos', texto: 'Asignación de pedidos a rutas con camión y conductor, avance de entregas y planilla para imprimir.' },

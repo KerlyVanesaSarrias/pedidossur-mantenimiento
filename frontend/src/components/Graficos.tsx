@@ -104,10 +104,8 @@ export function Linea({ datos, alto = 240 }: PropsSerie) {
 }
 
 /** Dona con leyenda: participación de cada zona en las ventas. */
-/** Cada porción de la dona: las ventas y el texto de la leyenda en la propiedad que diga "etiqueta". */
-type Porcion = { ventas: number } & Record<string, string | number>;
-
-export function Dona({ datos, etiqueta = 'zona' }: { datos: Porcion[]; etiqueta?: string }) {
+/** Cada porción trae sus ventas; "etiqueta" dice qué propiedad se muestra en la leyenda (por defecto, la zona). */
+export function Dona<P extends { ventas: number }>({ datos, etiqueta = 'zona' as keyof P & string }: { datos: P[]; etiqueta?: keyof P & string }) {
   const total = datos.reduce((s, d) => s + d.ventas, 0) || 1;
   const R = 52;
   const C = 2 * Math.PI * R;
@@ -120,7 +118,7 @@ export function Dona({ datos, etiqueta = 'zona' }: { datos: Porcion[]; etiqueta?
           const largo = (d.ventas / total) * C;
           const arco = (
             <circle
-              key={d[etiqueta]}
+              key={String(d[etiqueta])}
               cx="70"
               cy="70"
               r={R}
@@ -144,9 +142,9 @@ export function Dona({ datos, etiqueta = 'zona' }: { datos: Porcion[]; etiqueta?
       </svg>
       <ul className="leyenda">
         {datos.map((d, i) => (
-          <li key={d[etiqueta]}>
+          <li key={String(d[etiqueta])}>
             <i style={{ background: TONOS[i % TONOS.length] }} />
-            <span>{d[etiqueta]}</span>
+            <span>{String(d[etiqueta])}</span>
             <b>{Math.round((100 * d.ventas) / total)} %</b>
           </li>
         ))}

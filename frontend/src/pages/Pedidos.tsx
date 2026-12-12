@@ -5,8 +5,14 @@ import Icono from '../components/Icono.tsx';
 import { Barra, Cargando, ESTADOS, EstadoChip, Mensaje, diaDe, exportarCsv, fechaCorta, nombreCorto, pesos, sumarDias } from '../components/comunes.tsx';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useApi } from '../hooks/useApi.ts';
+import type { EstadoPedido } from '../types/modelos.ts';
 
-const PESTANAS = [
+/** '' es la pestaña "Todos". */
+type FiltroEstado = EstadoPedido | '';
+
+const esEstado = (valor: string): valor is EstadoPedido => valor in ESTADOS;
+
+const PESTANAS: { estado: FiltroEstado; texto: string }[] = [
   { estado: '', texto: 'Todos' },
   { estado: 'PENDIENTE', texto: 'Pendientes' },
   { estado: 'ALISTADO', texto: 'En alistamiento' },
@@ -21,7 +27,9 @@ export default function Pedidos() {
   const { tieneRol } = useAuth();
   // Los filtros viven en la URL (?estado=...&buscar=...), así se pueden compartir o recargar sin perderlos
   const [params, setParams] = useSearchParams();
-  const estado = params.get('estado') ?? '';
+  // Si alguien edita la URL con un estado que no existe (?estado=xyz), se muestra "Todos" en vez de enviarlo a la API
+  const estadoUrl = params.get('estado') ?? '';
+  const estado: FiltroEstado = esEstado(estadoUrl) ? estadoUrl : '';
   const buscar = params.get('buscar') ?? '';
   const { datos: pedidos, cargando, error } = useApi(() => pedidosApi.listar(estado), [estado]);
   const { datos: resumen } = useApi(reportesApi.resumen);
@@ -32,7 +40,7 @@ export default function Pedidos() {
   const [pagina, setPagina] = useState(1);
 
   /** Cambia un parámetro de la URL sin perder los demás */
-  function cambiarParam(clave, valor) {
+  function cambiarParam(clave: string, valor: string) {
     const nuevos = new URLSearchParams(params);
     if (valor) nuevos.set(clave, valor);
     else nuevos.delete(clave);
@@ -59,7 +67,7 @@ export default function Pedidos() {
   const zonas = [...new Set(pedidos?.map((p) => p.cliente.zona))].sort();
   const paginas = Math.max(1, Math.ceil(filtrados.length / POR_PAGINA));
   const visibles = filtrados.slice((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA);
-  const cuenta = (e) => (e ? resumen?.porEstado[e] : resumen?.totalPedidos);
+  const cuenta = (e: FiltroEstado) => (e ? resumen?.porEstado[e] : resumen?.totalPedidos);
 
   function exportar() {
     exportarCsv(

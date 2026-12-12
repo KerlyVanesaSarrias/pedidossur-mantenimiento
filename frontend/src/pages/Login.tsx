@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { mensajeDeError } from '../api/http.ts';
 import { Mensaje } from '../components/comunes.tsx';
 import Ilustracion from '../components/Ilustracion.tsx';
 import { Logo } from '../components/Icono.tsx';
 import { useAuth } from '../context/AuthContext.tsx';
+import type { Usuario } from '../types/modelos.ts';
 
 const DEMO = [
   { correo: 'gerente@pedidossur.co', rol: 'Gerencia' },
@@ -13,7 +14,7 @@ const DEMO = [
 ];
 
 /** Los vendedores en el celular van directo a su ruta; los demás, al panel. */
-const destinoPara = (usuario) => (usuario.rol === 'VENDEDOR' && window.innerWidth < 768 ? '/movil' : '/inicio');
+const destinoPara = (usuario: Usuario) => (usuario.rol === 'VENDEDOR' && window.innerWidth < 768 ? '/movil' : '/inicio');
 
 export default function Login() {
   const { usuario, login } = useAuth();
@@ -31,7 +32,7 @@ export default function Login() {
 
   if (usuario) return <Navigate to={destinoPara(usuario)} replace />;
 
-  async function enviar(e) {
+  async function enviar(e: FormEvent) {
     e.preventDefault();
     setEnviando(true);
     setError('');

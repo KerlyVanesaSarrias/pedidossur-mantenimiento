@@ -8,7 +8,7 @@ import { useAuth } from '../context/AuthContext.tsx';
 import { useApi } from '../hooks/useApi.ts';
 
 /** Variación frente a ayer: "+12 % vs. ayer" */
-function variacion(hoy, ayer) {
+function variacion(hoy: number, ayer: number) {
   if (!ayer) return hoy ? 'Primer movimiento del día' : 'Sin movimiento todavía';
   const v = Math.round((100 * (hoy - ayer)) / ayer);
   return `${v >= 0 ? '+' : ''}${v} % vs. ayer`;
@@ -37,11 +37,11 @@ export default function Inicio() {
 
   return (
     <>
-      <Barra titulo={`Hola, ${usuario.nombre.split(' ')[0]}`}>
+      <Barra titulo={`Hola, ${usuario?.nombre.split(' ')[0] ?? ''}`}>
         {buscador}
         <Link to="/inventario" className="bell" title="Productos con stock bajo" aria-label="Alertas de stock">
           <Icono nombre="campana" />
-          {datos?.bajoStock.length > 0 && <span>{datos.bajoStock.length}</span>}
+          {datos && datos.bajoStock.length > 0 && <span>{datos.bajoStock.length}</span>}
         </Link>
       </Barra>
       <div className="content">

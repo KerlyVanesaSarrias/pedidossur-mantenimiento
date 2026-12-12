@@ -2,22 +2,22 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout.tsx';
 import MovilLayout from './components/MovilLayout.tsx';
 import RutaPrivada from './components/RutaPrivada.tsx';
-import Clientes from './pages/Clientes.jsx';
-import DetallePedido from './pages/DetallePedido.jsx';
-import Despachos from './pages/Despachos.jsx';
-import Inicio from './pages/Inicio.jsx';
-import Inventario from './pages/Inventario.jsx';
-import Login from './pages/Login.jsx';
-import NoEncontrada from './pages/NoEncontrada.jsx';
-import NuevoPedido from './pages/NuevoPedido.jsx';
-import Pedidos from './pages/Pedidos.jsx';
-import Presentacion from './pages/Presentacion.jsx';
-import Reportes from './pages/Reportes.jsx';
-import Catalogo from './pages/movil/Catalogo.jsx';
-import PedidoEnviado from './pages/movil/PedidoEnviado.jsx';
-import Perfil from './pages/movil/Perfil.jsx';
-import RutaDelDia from './pages/movil/RutaDelDia.jsx';
-import TomarPedido from './pages/movil/TomarPedido.jsx';
+import Clientes from './pages/Clientes.tsx';
+import DetallePedido from './pages/DetallePedido.tsx';
+import Despachos from './pages/Despachos.tsx';
+import Inicio from './pages/Inicio.tsx';
+import Inventario from './pages/Inventario.tsx';
+import Login from './pages/Login.tsx';
+import NoEncontrada from './pages/NoEncontrada.tsx';
+import NuevoPedido from './pages/NuevoPedido.tsx';
+import Pedidos from './pages/Pedidos.tsx';
+import Presentacion from './pages/Presentacion.tsx';
+import Reportes from './pages/Reportes.tsx';
+import Catalogo from './pages/movil/Catalogo.tsx';
+import PedidoEnviado from './pages/movil/PedidoEnviado.tsx';
+import Perfil from './pages/movil/Perfil.tsx';
+import RutaDelDia from './pages/movil/RutaDelDia.tsx';
+import TomarPedido from './pages/movil/TomarPedido.tsx';
 
 export default function App() {
   return (
