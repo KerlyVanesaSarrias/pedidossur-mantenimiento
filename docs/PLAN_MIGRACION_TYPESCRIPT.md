@@ -5,14 +5,14 @@ Actividad de la Unidad 3 de Mantenimiento de Software (Ibero). La técnica es la
 ## Por qué migrar
 
 - El back-end ya está en TypeScript (NestJS), pero el front-end no. Si la API cambia un campo, el front-end no se entera hasta que algo falla en el navegador.
-- En la Actividad 4 corregí un error (HU-01) que salió de enviar a la API un dato que no tocaba. Con tipos, ese tipo de error lo marca el editor antes de ejecutar.
-- Son 33 archivos y unas 3100 líneas de código (sin contar el CSS). Es un tamaño que permite migrar por partes sin detener el proyecto.
+- Las pantallas usan campos de la API (`stockMinimo`, `fechaEntrega`, `ruta`, etc.) escritos a mano. Un nombre mal escrito no da error: solo deja la pantalla en blanco o muestra `undefined`. Con tipos, el editor lo marca antes de ejecutar.
+- Son 32 archivos y unas 3100 líneas de código (sin contar el CSS). Es un tamaño que permite migrar por partes sin detener el proyecto.
 
 ## Alcance
 
 | Entra | No entra |
 |---|---|
-| Los 33 archivos de `frontend/src` | El back-end (ya está en TypeScript) |
+| Los 32 archivos de `frontend/src` | El back-end (ya está en TypeScript) |
 | `vite.config.js`, `index.html` y `package.json` del front-end | Cambios de diseño o de funcionalidad |
 | Un archivo de tipos con los modelos que devuelve la API | Pruebas automáticas del front-end (quedan como trabajo futuro) |
 
