@@ -1,12 +1,13 @@
 {
   "name": "pedidossur-web",
   "version": "1.0.0",
-  "description": "Interfaz web de PedidosSur (React + Vite)",
+  "description": "Interfaz web de PedidosSur (React + Vite + TypeScript)",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -16,7 +17,10 @@
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "^7.0.2",
     "vite": "^8.4.0"
   }
 }
