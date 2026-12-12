@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { mensajeDeError } from '../api/http.js';
-import { inventarioApi, productosApi } from '../api/servicios.js';
+import { mensajeDeError } from '../api/http.ts';
+import { inventarioApi, productosApi } from '../api/servicios.ts';
 import Icono from '../components/Icono.jsx';
 import Modal from '../components/Modal.jsx';
 import { Barra, Cargando, Kpi, Mensaje, cuando, fecha, pesos, pesosCorto } from '../components/comunes.jsx';
-import { useAuth } from '../context/AuthContext.jsx';
-import { useApi } from '../hooks/useApi.js';
+import { useAuth } from '../context/AuthContext.tsx';
+import { useApi } from '../hooks/useApi.ts';
 
 const ESTADO_STOCK = {
   NORMAL: { texto: 'Normal', clase: 'ok' },

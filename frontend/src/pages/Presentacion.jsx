@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Icono, { Logo } from '../components/Icono.jsx';
-import { AUTORA, INSTITUCION, REPOSITORIO, VIDEO_URL, videoEmbebido } from '../config.js';
-import { useAuth } from '../context/AuthContext.jsx';
+import { AUTORA, INSTITUCION, REPOSITORIO, VIDEO_URL, videoEmbebido } from '../config.ts';
+import { useAuth } from '../context/AuthContext.tsx';
 
 const PROBLEMAS = [
   { cifra: '3 canales', titulo: 'Pedidos dispersos', texto: 'Los pedidos llegan por teléfono, por WhatsApp o anotados a mano por los vendedores. Algunos se pierden antes de llegar a la bodega.' },

@@ -1,20 +1,28 @@
-import { createContext, useContext, useState } from 'react';
-import { authApi } from '../api/servicios.js';
+import { createContext, useContext, useState, type ReactNode } from 'react';
+import { authApi } from '../api/servicios.ts';
+import type { Rol, Usuario } from '../types/modelos.ts';
 
-const AuthContext = createContext(null);
+interface ValorAuth {
+  usuario: Usuario | null;
+  login: (correo: string, clave: string, recordar?: boolean) => Promise<Usuario>;
+  logout: () => void;
+  tieneRol: (...roles: Rol[]) => boolean;
+}
 
-const leerUsuario = () => {
+const AuthContext = createContext<ValorAuth | null>(null);
+
+const leerUsuario = (): Usuario | null => {
   const guardado = localStorage.getItem('ps_usuario') ?? sessionStorage.getItem('ps_usuario');
   return guardado ? JSON.parse(guardado) : null;
 };
 
 /** Guarda quién inició sesión y lo comparte con cualquier componente sin pasar props. */
-export function AuthProvider({ children }) {
+export function AuthProvider({ children }: { children: ReactNode }) {
   // El valor inicial se lee del navegador para no perder la sesión al recargar
-  const [usuario, setUsuario] = useState(leerUsuario);
+  const [usuario, setUsuario] = useState<Usuario | null>(leerUsuario);
 
   /** Con "Recordarme" la sesión queda en localStorage; si no, solo dura mientras la pestaña esté abierta. */
-  async function login(correo, clave, recordar = true) {
+  async function login(correo: string, clave: string, recordar = true) {
     const { token, usuario } = await authApi.login(correo, clave);
     const almacen = recordar ? localStorage : sessionStorage;
     almacen.setItem('ps_token', token);
@@ -32,7 +40,7 @@ export function AuthProvider({ children }) {
   }
 
   /** true si el usuario tiene alguno de los roles indicados */
-  const tieneRol = (...roles) => !!usuario && roles.includes(usuario.rol);
+  const tieneRol = (...roles: Rol[]) => !!usuario && roles.includes(usuario.rol);
 
   return <AuthContext.Provider value={{ usuario, login, logout, tieneRol }}>{children}</AuthContext.Provider>;
 }

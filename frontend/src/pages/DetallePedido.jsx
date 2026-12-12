@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { mensajeDeError } from '../api/http.js';
-import { pedidosApi } from '../api/servicios.js';
+import { mensajeDeError } from '../api/http.ts';
+import { pedidosApi } from '../api/servicios.ts';
 import Icono from '../components/Icono.jsx';
 import { Barra, Cargando, EstadoChip, Mensaje, fecha, hora, pesos } from '../components/comunes.jsx';
-import { useAuth } from '../context/AuthContext.jsx';
-import { useApi } from '../hooks/useApi.js';
+import { useAuth } from '../context/AuthContext.tsx';
+import { useApi } from '../hooks/useApi.ts';
 
 // Mismo flujo que valida el backend
 const SIGUIENTE = {

@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios, { AxiosError } from 'axios';
 
 /** Instancia de Axios con la URL base de la API. Todas las peticiones salen de aquí. */
 const http = axios.create({
@@ -8,7 +8,7 @@ const http = axios.create({
 });
 
 /** El token puede estar en localStorage ("Recordarme") o solo en la pestaña actual. */
-export const leerToken = () => localStorage.getItem('ps_token') ?? sessionStorage.getItem('ps_token');
+export const leerToken = (): string | null => localStorage.getItem('ps_token') ?? sessionStorage.getItem('ps_token');
 
 // Antes de cada petición se agrega el token guardado al iniciar sesión
 http.interceptors.request.use((config) => {
@@ -20,8 +20,8 @@ http.interceptors.request.use((config) => {
 // Si la API responde 401 (token vencido), se limpia la sesión y se vuelve al login
 http.interceptors.response.use(
   (respuesta) => respuesta,
-  (error) => {
-    if (error.response?.status === 401 && !error.config.url.endsWith('/auth/login')) {
+  (error: AxiosError) => {
+    if (error.response?.status === 401 && !error.config?.url?.endsWith('/auth/login')) {
       for (const almacen of [localStorage, sessionStorage]) {
         almacen.removeItem('ps_token');
         almacen.removeItem('ps_usuario');
@@ -33,7 +33,13 @@ http.interceptors.response.use(
 );
 
 /** Saca un mensaje legible de un error de Axios. */
-export function mensajeDeError(error) {
+/** Cuerpo de error que devuelve NestJS: message es un texto o la lista de errores de validación. */
+interface ErrorApi {
+  message?: string | string[];
+}
+
+export function mensajeDeError(error: unknown): string {
+  if (!axios.isAxiosError<ErrorApi>(error)) return 'No se pudo conectar con el servidor';
   const msg = error.response?.data?.message;
   if (Array.isArray(msg)) return msg.join('. ');
   if (error.code === 'ECONNABORTED') return 'El servidor tardó demasiado en responder. Intenta de nuevo.';

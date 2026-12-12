@@ -1,17 +1,17 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { mensajeDeError } from '../api/http.js';
-import { clientesApi, pedidosApi, productosApi } from '../api/servicios.js';
+import { mensajeDeError } from '../api/http.ts';
+import { clientesApi, pedidosApi, productosApi } from '../api/servicios.ts';
 import Icono from '../components/Icono.jsx';
 import { Barra, Cantidad, Cargando, Mensaje, MiniaturaProducto, diaDe, pesos, sumarDias } from '../components/comunes.jsx';
-import { useApi } from '../hooks/useApi.js';
-import { useCarrito } from '../hooks/useCarrito.js';
+import { useApi } from '../hooks/useApi.ts';
+import { useCarrito } from '../hooks/useCarrito.ts';
 
 export default function NuevoPedido() {
   const navegar = useNavigate();
   const { datos: clientes } = useApi(clientesApi.listar);
   const { datos: productos, cargando } = useApi(() => productosApi.listar(), []);
-  // Hook propio basado en useReducer (ver hooks/useCarrito.js)
+  // Hook propio basado en useReducer (ver hooks/useCarrito.ts)
   const carrito = useCarrito();
 
   const [clienteId, setClienteId] = useState('');

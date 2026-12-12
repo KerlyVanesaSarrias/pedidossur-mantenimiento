@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { mensajeDeError } from '../api/http.js';
-import { clientesApi } from '../api/servicios.js';
+import { mensajeDeError } from '../api/http.ts';
+import { clientesApi } from '../api/servicios.ts';
 import Icono from '../components/Icono.jsx';
 import Modal from '../components/Modal.jsx';
 import { Barra, Cargando, Mensaje, diaDe, exportarCsv } from '../components/comunes.jsx';
-import { useApi } from '../hooks/useApi.js';
+import { useApi } from '../hooks/useApi.ts';
 
 const ZONAS = ['Norte', 'Centro', 'Sur', 'Oriente', 'Municipios'];
 const VACIO = { documento: '', nombre: '', contacto: '', telefono: '', direccion: '', municipio: 'Neiva', zona: 'Norte' };

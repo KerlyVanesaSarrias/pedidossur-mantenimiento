@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { mensajeDeError } from '../../api/http.js';
-import { clientesApi, pedidosApi, productosApi } from '../../api/servicios.js';
+import { mensajeDeError } from '../../api/http.ts';
+import { clientesApi, pedidosApi, productosApi } from '../../api/servicios.ts';
 import Icono from '../../components/Icono.jsx';
 import { Cantidad, Cargando, Mensaje, MiniaturaProducto, diaDe, pesos, sumarDias } from '../../components/comunes.jsx';
-import { useApi } from '../../hooks/useApi.js';
-import { useCarrito } from '../../hooks/useCarrito.js';
+import { useApi } from '../../hooks/useApi.ts';
+import { useCarrito } from '../../hooks/useCarrito.ts';
 
 export default function TomarPedido() {
   const { clienteId } = useParams();

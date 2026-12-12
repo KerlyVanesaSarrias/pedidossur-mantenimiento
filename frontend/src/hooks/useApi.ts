@@ -1,12 +1,13 @@
-import { useCallback, useEffect, useState } from 'react';
-import { mensajeDeError } from '../api/http.js';
+import { useCallback, useEffect, useState, type DependencyList } from 'react';
+import { mensajeDeError } from '../api/http.ts';
 
 /**
  * Hook propio que ejecuta una petición cuando el componente se monta
  * (o cuando cambian las dependencias) y expone datos, cargando y error.
+ * T es el tipo de la respuesta: useApi(pedidosApi.listar) devuelve datos: Pedido[] | null.
  */
-export function useApi(peticion, dependencias = []) {
-  const [datos, setDatos] = useState(null);
+export function useApi<T>(peticion: () => Promise<T>, dependencias: DependencyList = []) {
+  const [datos, setDatos] = useState<T | null>(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState('');
 

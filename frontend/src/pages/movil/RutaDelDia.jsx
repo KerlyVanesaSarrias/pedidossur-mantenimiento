@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { clientesApi, pedidosApi } from '../../api/servicios.js';
+import { clientesApi, pedidosApi } from '../../api/servicios.ts';
 import Icono from '../../components/Icono.jsx';
 import { Cargando, Mensaje, diaDe, iniciales, pesosCorto } from '../../components/comunes.jsx';
-import { useAuth } from '../../context/AuthContext.jsx';
-import { useApi } from '../../hooks/useApi.js';
+import { useAuth } from '../../context/AuthContext.tsx';
+import { useApi } from '../../hooks/useApi.ts';
 
 const DIA = 24 * 60 * 60 * 1000;
 

@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import Icono from '../../components/Icono.jsx';
 import { iniciales } from '../../components/comunes.jsx';
-import { useAuth } from '../../context/AuthContext.jsx';
+import { useAuth } from '../../context/AuthContext.tsx';
 
 const ROL_TEXTO = { GERENTE: 'Gerencia', VENDEDOR: 'Vendedor en ruta', BODEGA: 'Bodega' };
 

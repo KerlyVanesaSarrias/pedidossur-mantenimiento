@@ -1,9 +1,9 @@
 import { useSearchParams } from 'react-router-dom';
-import { reportesApi } from '../api/servicios.js';
+import { reportesApi } from '../api/servicios.ts';
 import { Dona, Linea, Ranking } from '../components/Graficos.jsx';
 import Icono from '../components/Icono.jsx';
 import { Barra, Cargando, Kpi, Mensaje, diaDe, exportarCsv, pesos, pesosCorto, sumarDias } from '../components/comunes.jsx';
-import { useApi } from '../hooks/useApi.js';
+import { useApi } from '../hooks/useApi.ts';
 
 const PESTANAS = [
   { id: 'ventas', texto: 'Ventas' },

@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { mensajeDeError } from '../api/http.js';
-import { despachosApi } from '../api/servicios.js';
+import { mensajeDeError } from '../api/http.ts';
+import { despachosApi } from '../api/servicios.ts';
 import { Barra, Cargando, EstadoChip, Mensaje, pesos } from '../components/comunes.jsx';
-import { useApi } from '../hooks/useApi.js';
+import { useApi } from '../hooks/useApi.ts';
 
 const hoyTexto = () => {
   const t = new Date().toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
