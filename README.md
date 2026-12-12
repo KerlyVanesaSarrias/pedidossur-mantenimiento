@@ -7,6 +7,8 @@ Proyecto académico de Kerly Vanessa Sarrias Rojas, Corporación Universitaria I
 - **Electiva I: Diseño de Aplicaciones Web.** El diseño sale del briefing y los wireframes de la Actividad 2 (menú lateral, azul para acciones, naranja para alertas, verde para lo terminado, tipografía Roboto).
 - **Desarrollo de Aplicaciones Web.** El documento de la Actividad 4 (Normas APA 7) está en [`docs/`](docs/).
 
+> **Migración a TypeScript (Unidad 3).** El front-end pasó de JavaScript a TypeScript por fases; el plan está en [`docs/PLAN_MIGRACION_TYPESCRIPT.md`](docs/PLAN_MIGRACION_TYPESCRIPT.md) y el trabajo en el issue #12.
+
 > **Taller de Mantenimiento de Software (Actividad 4).** Este repositorio toma PedidosSur como proyecto funcional para practicar Git y GitHub. Las cinco historias de usuario que se implementan están en [`docs/HISTORIAS_DE_USUARIO.md`](docs/HISTORIAS_DE_USUARIO.md) y cada una tiene su *issue*, su rama y su *pull request*.
 
 **En línea:** https://pedidossur.netlify.app · API y Swagger: https://pedidossur-api.onrender.com/api/docs
@@ -18,7 +20,7 @@ Proyecto académico de Kerly Vanessa Sarrias Rojas, Corporación Universitaria I
 | Back-end | NestJS 11, TypeORM, JWT, class-validator |
 | Documentación de la API | Swagger / OpenAPI (`@nestjs/swagger`) |
 | Base de datos | SQLite (desarrollo y demostración) o PostgreSQL |
-| Front-end | React 19 + Vite, React Router 7, Axios, Context API y hooks |
+| Front-end | React 19 + Vite, TypeScript (modo `strict`), React Router 7, Axios, Context API y hooks |
 | Gráficos | SVG propio, sin librerías |
 | Despliegue | Render (API) y Netlify (front-end) |
 
@@ -49,8 +51,9 @@ pedidossur/
 │       ├── despachos/  rutas y asignación de pedidos
 │       ├── reportes/   indicadores y reportes por periodo
 │       └── database/   datos de prueba
-├── frontend/           interfaz web (React)
+├── frontend/           interfaz web (React + TypeScript)
 │   └── src/
+│       ├── types/      modelos de la API (modelos.ts)
 │       ├── api/        instancia de Axios y servicios
 │       ├── context/    AuthContext (sesión)
 │       ├── hooks/      useApi (useState + useEffect), useCarrito (useReducer)
@@ -85,7 +88,7 @@ npm install
 npm run dev
 ```
 
-Abrir `http://localhost:5173`.
+Abrir `http://localhost:5173`. Para revisar los tipos sin abrir el navegador: `npm run typecheck` (el `npm run build` también lo ejecuta antes de compilar).
 
 **Usuarios de prueba** (contraseña `Sur2026*`):
 
@@ -135,4 +138,4 @@ npm test        # compila con nest build y ejecuta node --test test/*.test.js
 - **API:** en Render, *New + → Blueprint* y elegir este repositorio; toma la configuración de `render.yaml` (plan gratuito, Node 22). En la demostración usa SQLite, que se vuelve a crear con los datos de prueba cada vez que el servicio se reinicia. Para datos permanentes: `DB_TYPE=postgres`, `DATABASE_URL` y `DB_SSL=true`.
 - **Front-end:** en Netlify, *Add new site → Import an existing project → GitHub* y elegir este repositorio; toma la configuración de `netlify.toml` (carpeta `frontend`, variable `VITE_API_URL` y la redirección para React Router).
 - El plan gratuito de Render duerme el servidor sin uso: la primera carga puede tardar cerca de un minuto.
-- El video de la demostración se configura en `frontend/src/config.js` (`VIDEO_URL`).
+- El video de la demostración se configura en `frontend/src/config.ts` (`VIDEO_URL`).
