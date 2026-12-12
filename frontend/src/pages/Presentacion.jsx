@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import Icono, { Logo } from '../components/Icono.jsx';
+import Icono, { Logo } from '../components/Icono.tsx';
 import { AUTORA, INSTITUCION, REPOSITORIO, VIDEO_URL, videoEmbebido } from '../config.ts';
 import { useAuth } from '../context/AuthContext.tsx';
 

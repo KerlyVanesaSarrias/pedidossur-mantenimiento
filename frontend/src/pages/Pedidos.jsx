@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { pedidosApi, reportesApi } from '../api/servicios.ts';
-import Icono from '../components/Icono.jsx';
-import { Barra, Cargando, ESTADOS, EstadoChip, Mensaje, diaDe, exportarCsv, fechaCorta, nombreCorto, pesos, sumarDias } from '../components/comunes.jsx';
+import Icono from '../components/Icono.tsx';
+import { Barra, Cargando, ESTADOS, EstadoChip, Mensaje, diaDe, exportarCsv, fechaCorta, nombreCorto, pesos, sumarDias } from '../components/comunes.tsx';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useApi } from '../hooks/useApi.ts';
 

@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import Icono from './Icono.jsx';
+import Icono from './Icono.tsx';
 
 /**
  * Marco de la versión móvil. En el celular ocupa toda la pantalla;

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { productosApi } from '../../api/servicios.ts';
-import Icono from '../../components/Icono.jsx';
-import { Cargando, Mensaje, MiniaturaProducto, pesos } from '../../components/comunes.jsx';
+import Icono from '../../components/Icono.tsx';
+import { Cargando, Mensaje, MiniaturaProducto, pesos } from '../../components/comunes.tsx';
 import { useApi } from '../../hooks/useApi.ts';
 
 /** Consulta rápida de precios y existencias mientras el vendedor está en la tienda. */

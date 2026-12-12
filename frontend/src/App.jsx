@@ -1,7 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
-import Layout from './components/Layout.jsx';
-import MovilLayout from './components/MovilLayout.jsx';
-import RutaPrivada from './components/RutaPrivada.jsx';
+import Layout from './components/Layout.tsx';
+import MovilLayout from './components/MovilLayout.tsx';
+import RutaPrivada from './components/RutaPrivada.tsx';
 import Clientes from './pages/Clientes.jsx';
 import DetallePedido from './pages/DetallePedido.jsx';
 import Despachos from './pages/Despachos.jsx';

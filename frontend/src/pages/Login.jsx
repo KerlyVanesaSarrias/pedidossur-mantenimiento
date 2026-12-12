@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { mensajeDeError } from '../api/http.ts';
-import { Mensaje } from '../components/comunes.jsx';
-import Ilustracion from '../components/Ilustracion.jsx';
-import { Logo } from '../components/Icono.jsx';
+import { Mensaje } from '../components/comunes.tsx';
+import Ilustracion from '../components/Ilustracion.tsx';
+import { Logo } from '../components/Icono.tsx';
 import { useAuth } from '../context/AuthContext.tsx';
 
 const DEMO = [

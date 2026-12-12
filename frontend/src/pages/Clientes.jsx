@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { mensajeDeError } from '../api/http.ts';
 import { clientesApi } from '../api/servicios.ts';
-import Icono from '../components/Icono.jsx';
-import Modal from '../components/Modal.jsx';
-import { Barra, Cargando, Mensaje, diaDe, exportarCsv } from '../components/comunes.jsx';
+import Icono from '../components/Icono.tsx';
+import Modal from '../components/Modal.tsx';
+import { Barra, Cargando, Mensaje, diaDe, exportarCsv } from '../components/comunes.tsx';
 import { useApi } from '../hooks/useApi.ts';
 
 const ZONAS = ['Norte', 'Centro', 'Sur', 'Oriente', 'Municipios'];

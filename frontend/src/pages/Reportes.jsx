@@ -1,8 +1,8 @@
 import { useSearchParams } from 'react-router-dom';
 import { reportesApi } from '../api/servicios.ts';
-import { Dona, Linea, Ranking } from '../components/Graficos.jsx';
-import Icono from '../components/Icono.jsx';
-import { Barra, Cargando, Kpi, Mensaje, diaDe, exportarCsv, pesos, pesosCorto, sumarDias } from '../components/comunes.jsx';
+import { Dona, Linea, Ranking } from '../components/Graficos.tsx';
+import Icono from '../components/Icono.tsx';
+import { Barra, Cargando, Kpi, Mensaje, diaDe, exportarCsv, pesos, pesosCorto, sumarDias } from '../components/comunes.tsx';
 import { useApi } from '../hooks/useApi.ts';
 
 const PESTANAS = [

@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { mensajeDeError } from '../api/http.ts';
 import { inventarioApi, productosApi } from '../api/servicios.ts';
-import Icono from '../components/Icono.jsx';
-import Modal from '../components/Modal.jsx';
-import { Barra, Cargando, Kpi, Mensaje, cuando, fecha, pesos, pesosCorto } from '../components/comunes.jsx';
+import Icono from '../components/Icono.tsx';
+import Modal from '../components/Modal.tsx';
+import { Barra, Cargando, Kpi, Mensaje, cuando, fecha, pesos, pesosCorto } from '../components/comunes.tsx';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useApi } from '../hooks/useApi.ts';
 

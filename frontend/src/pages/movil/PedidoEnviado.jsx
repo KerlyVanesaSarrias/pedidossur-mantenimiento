@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { pedidosApi } from '../../api/servicios.ts';
-import Icono from '../../components/Icono.jsx';
-import { Cargando, Mensaje, pesos } from '../../components/comunes.jsx';
+import Icono from '../../components/Icono.tsx';
+import { Cargando, Mensaje, pesos } from '../../components/comunes.tsx';
 import { useApi } from '../../hooks/useApi.ts';
 
 export default function PedidoEnviado() {

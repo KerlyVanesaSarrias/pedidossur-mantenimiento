@@ -1,18 +1,24 @@
-import { useState } from 'react';
-import { pesos, pesosCorto } from './comunes.jsx';
+import { useState, type ReactNode } from 'react';
+import { pesos, pesosCorto } from './comunes.tsx';
+import type { VentasDia } from '../types/modelos.ts';
 
 // Gráficos hechos con SVG, sin librerías: así se ven igual que el resto del diseño.
 // Tonos del azul de acción para las series (la guía limita el color a azul, naranja y verde).
 export const TONOS = ['#2f6fde', '#6d9ae9', '#1d4fa8', '#a9c3f3', '#94a3b8', '#cbd5e1'];
 
-const diaCorto = (dia) => {
+const diaCorto = (dia: string) => {
   const d = new Date(`${dia}T12:00:00`);
   return d.toLocaleDateString('es-CO', { weekday: 'short', day: 'numeric' }).replace('.', '');
 };
 
 /** Barras verticales: ventas de la semana en el inicio. */
-export function Barras({ datos, alto = 170 }) {
-  const [activo, setActivo] = useState(null);
+interface PropsSerie {
+  datos: VentasDia[];
+  alto?: number;
+}
+
+export function Barras({ datos, alto = 170 }: PropsSerie) {
+  const [activo, setActivo] = useState<number | null>(null);
   const max = Math.max(...datos.map((d) => d.ventas), 1);
   const ancho = 100 / datos.length;
   return (
@@ -56,13 +62,13 @@ export function Barras({ datos, alto = 170 }) {
 }
 
 /** Línea con área: ventas por día en los reportes. */
-export function Linea({ datos, alto = 240 }) {
-  const [activo, setActivo] = useState(null);
+export function Linea({ datos, alto = 240 }: PropsSerie) {
+  const [activo, setActivo] = useState<number | null>(null);
   const max = Math.max(...datos.map((d) => d.ventas), 1);
   const W = 600;
   const H = alto - 26;
-  const x = (i) => (datos.length === 1 ? W / 2 : (i * W) / (datos.length - 1));
-  const y = (v) => H - 8 - ((H - 20) * v) / max;
+  const x = (i: number) => (datos.length === 1 ? W / 2 : (i * W) / (datos.length - 1));
+  const y = (v: number) => H - 8 - ((H - 20) * v) / max;
   const puntos = datos.map((d, i) => `${x(i)},${y(d.ventas)}`).join(' ');
   const cadaCuanto = Math.ceil(datos.length / 7);
   return (
@@ -98,7 +104,10 @@ export function Linea({ datos, alto = 240 }) {
 }
 
 /** Dona con leyenda: participación de cada zona en las ventas. */
-export function Dona({ datos, etiqueta = 'zona' }) {
+/** Cada porción de la dona: las ventas y el texto de la leyenda en la propiedad que diga "etiqueta". */
+type Porcion = { ventas: number } & Record<string, string | number>;
+
+export function Dona({ datos, etiqueta = 'zona' }: { datos: Porcion[]; etiqueta?: string }) {
   const total = datos.reduce((s, d) => s + d.ventas, 0) || 1;
   const R = 52;
   const C = 2 * Math.PI * R;
@@ -147,7 +156,22 @@ export function Dona({ datos, etiqueta = 'zona' }) {
 }
 
 /** Barras horizontales para rankings (productos, clientes, vendedores). */
-export function Ranking({ filas, valor = (f) => f.ventas, formato = pesos, etiqueta = (f) => f.nombre, detalle }) {
+interface PropsRanking<F> {
+  filas: F[];
+  valor?: (fila: F) => number;
+  formato?: (n: number) => string;
+  etiqueta?: (fila: F) => ReactNode;
+  detalle?: (fila: F) => ReactNode;
+}
+
+/** Genérico: sirve para filas de productos, clientes o vendedores sin perder el tipo de cada una. */
+export function Ranking<F extends { ventas?: number; nombre?: string }>({
+  filas,
+  valor = (f) => f.ventas ?? 0,
+  formato = pesos,
+  etiqueta = (f) => f.nombre,
+  detalle,
+}: PropsRanking<F>) {
   const max = Math.max(...filas.map(valor), 1);
   return (
     <ul className="ranking">

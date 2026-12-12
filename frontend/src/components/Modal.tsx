@@ -1,17 +1,24 @@
-import { useEffect, useRef } from 'react';
-import Icono from './Icono.jsx';
+import { useEffect, useRef, type ReactNode } from 'react';
+import Icono from './Icono.tsx';
 
 /** Ventana emergente accesible: se cierra con Escape o con el botón ×. */
-export default function Modal({ titulo, onCerrar, children, ancho = 460 }) {
-  const ref = useRef(null);
+interface PropsModal {
+  titulo: string;
+  onCerrar: () => void;
+  children: ReactNode;
+  ancho?: number;
+}
+
+export default function Modal({ titulo, onCerrar, children, ancho = 460 }: PropsModal) {
+  const ref = useRef<HTMLDivElement>(null);
   // useRef guarda la función de cierre sin volver a ejecutar el efecto en cada render
   const cerrar = useRef(onCerrar);
   cerrar.current = onCerrar;
 
   useEffect(() => {
-    const anterior = document.activeElement;
-    ref.current?.querySelector('input, select, textarea')?.focus();
-    const alTeclear = (e) => e.key === 'Escape' && cerrar.current();
+    const anterior = document.activeElement as HTMLElement | null;
+    ref.current?.querySelector<HTMLElement>('input, select, textarea')?.focus();
+    const alTeclear = (e: KeyboardEvent) => e.key === 'Escape' && cerrar.current();
     window.addEventListener('keydown', alTeclear);
     return () => {
       window.removeEventListener('keydown', alTeclear);

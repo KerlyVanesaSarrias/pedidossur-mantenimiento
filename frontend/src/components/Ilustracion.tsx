@@ -4,7 +4,7 @@
  * para no depender de fotos de terceros.
  */
 export default function Ilustracion() {
-  const caja = (x, y, w = 46, h = 34) => (
+  const caja = (x: number, y: number, w = 46, h = 34) => (
     <g key={`${x}-${y}`}>
       <rect x={x} y={y} width={w} height={h} rx="3" fill="#f4d9a8" />
       <rect x={x} y={y} width={w} height={8} rx="3" fill="#e8c27f" />

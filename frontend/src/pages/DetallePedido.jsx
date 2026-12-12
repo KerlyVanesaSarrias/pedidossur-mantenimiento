@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { mensajeDeError } from '../api/http.ts';
 import { pedidosApi } from '../api/servicios.ts';
-import Icono from '../components/Icono.jsx';
-import { Barra, Cargando, EstadoChip, Mensaje, fecha, hora, pesos } from '../components/comunes.jsx';
+import Icono from '../components/Icono.tsx';
+import { Barra, Cargando, EstadoChip, Mensaje, fecha, hora, pesos } from '../components/comunes.tsx';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useApi } from '../hooks/useApi.ts';
 

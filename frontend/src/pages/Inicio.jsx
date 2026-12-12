@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { reportesApi } from '../api/servicios.ts';
-import { Barras } from '../components/Graficos.jsx';
-import Icono from '../components/Icono.jsx';
-import { Barra, Cargando, EstadoChip, Kpi, Mensaje, nombreCorto, pesos, pesosCorto } from '../components/comunes.jsx';
+import { Barras } from '../components/Graficos.tsx';
+import Icono from '../components/Icono.tsx';
+import { Barra, Cargando, EstadoChip, Kpi, Mensaje, nombreCorto, pesos, pesosCorto } from '../components/comunes.tsx';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useApi } from '../hooks/useApi.ts';
 

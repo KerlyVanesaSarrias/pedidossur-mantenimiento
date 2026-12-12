@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { mensajeDeError } from '../api/http.ts';
 import { despachosApi } from '../api/servicios.ts';
-import { Barra, Cargando, EstadoChip, Mensaje, pesos } from '../components/comunes.jsx';
+import { Barra, Cargando, EstadoChip, Mensaje, pesos } from '../components/comunes.tsx';
 import { useApi } from '../hooks/useApi.ts';
 
 const hoyTexto = () => {

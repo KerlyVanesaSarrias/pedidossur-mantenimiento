@@ -26,7 +26,18 @@ const TRAZOS = {
   cerrar: 'M6 6l12 12M18 6L6 18',
 };
 
-export default function Icono({ nombre, tamano = 18, className = '', titulo }) {
+/** Nombres válidos de ícono: si se escribe uno que no existe, TypeScript lo marca. */
+export type NombreIcono = keyof typeof TRAZOS;
+
+interface PropsIcono {
+  nombre: NombreIcono;
+  tamano?: number;
+  className?: string;
+  /** Si se da, el ícono deja de ser decorativo y lo leen los lectores de pantalla. */
+  titulo?: string;
+}
+
+export default function Icono({ nombre, tamano = 18, className = '', titulo }: PropsIcono) {
   return (
     <svg
       className={`icono ${className}`}
@@ -48,7 +59,7 @@ export default function Icono({ nombre, tamano = 18, className = '', titulo }) {
 }
 
 /** Logotipo: una caja (los productos que mueve la distribuidora) sobre el azul de acción. */
-export function Logo({ tamano = 30 }) {
+export function Logo({ tamano = 30 }: { tamano?: number }) {
   return (
     <svg width={tamano} height={tamano} viewBox="0 0 32 32" aria-hidden="true">
       <rect width="32" height="32" rx="8" fill="var(--accent)" />

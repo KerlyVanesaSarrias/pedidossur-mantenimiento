@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Logo } from '../components/Icono.jsx';
+import { Logo } from '../components/Icono.tsx';
 
 export default function NoEncontrada() {
   return (

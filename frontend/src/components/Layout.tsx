@@ -1,12 +1,20 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.tsx';
-import { iniciales } from './comunes.jsx';
-import Icono, { Logo } from './Icono.jsx';
+import { iniciales } from './comunes.tsx';
+import Icono, { Logo, type NombreIcono } from './Icono.tsx';
+import type { Rol } from '../types/modelos.ts';
 
-const ROL_TEXTO = { GERENTE: 'Gerencia', VENDEDOR: 'Ventas', BODEGA: 'Bodega' };
+const ROL_TEXTO: Record<Rol, string> = { GERENTE: 'Gerencia', VENDEDOR: 'Ventas', BODEGA: 'Bodega' };
+
+interface OpcionMenu {
+  a: string;
+  texto: string;
+  icono: NombreIcono;
+  roles?: Rol[];
+}
 
 // Cada unidad del inventario de contenidos es una opción del menú (Actividad 2, Tabla 2)
-const MENU = [
+const MENU: OpcionMenu[] = [
   { a: '/inicio', texto: 'Inicio', icono: 'inicio' },
   { a: '/pedidos', texto: 'Pedidos', icono: 'pedidos' },
   { a: '/inventario', texto: 'Inventario', icono: 'inventario' },
@@ -19,6 +27,8 @@ const MENU = [
 export default function Layout() {
   const { usuario, logout, tieneRol } = useAuth();
   const navegar = useNavigate();
+  // RutaPrivada no deja llegar aquí sin sesión, pero TypeScript no lo sabe: se comprueba de nuevo
+  if (!usuario) return null;
 
   function salir() {
     logout();
